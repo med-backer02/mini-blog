@@ -83,6 +83,7 @@ test('markdown: выжимка', function () {
     assertSame('Привет мир', Markdown::excerpt("# Привет\n\n**мир**"));
     assertSame('абв…', Markdown::excerpt('абвгд', 3));
     assertSame('см. документацию', Markdown::excerpt('см. [документацию](https://php.net/docs)'));
+    assertSame('Список: раз <script> 2 > 1 цитата snake_case', Markdown::excerpt("Список:\n- раз `<script>`\n1. 2 > 1\n> цитата\n\nsnake_case\n```\nкод\n```"));
 });
 
 // --- Router ---------------------------------------------------------------------

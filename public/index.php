@@ -34,7 +34,7 @@ $validatePost = static function (array $input): array {
     $data = [
         'title' => trim((string) ($input['title'] ?? '')),
         'body' => trim((string) ($input['body'] ?? '')),
-        'published' => isset($input['published']),
+        'published' => ($input['published'] ?? '') === '1',
     ];
     $errors = [];
     if ($data['title'] === '') {
